@@ -12,23 +12,15 @@ or hard. In every condition, participants did both tasks at the same
 time, and the experiment was again run online. The changes from
 Experiment 1 are described below.
 
-Typing task. Participants typed the same three-key sequence (1-2-2), but
-now with an assigned finger for each key: the middle finger on the 1 key
-and the index finger on the 2 key. Using only two fallen-into-place
-fingers was meant to reduce the spatial demands of the typing task and
-make it easier, so that changes in typing performance would more clearly
-reflect the load from the math task.
+Math task: The hard problems were changed from one-step to two-step
+algebra, such as 3x + 7 = 28 and (x ÷ 4) − 2 = 6. Division in the
+algebra problems was now written with the ÷ symbol inside parentheses
+instead of a slash. This matched the notation already used in the
+arithmetic problems. Each math block now had 20 problems instead of 14.
+Participants still worked through them in alphabetical order and said
+each answer out loud, stating the letter first and then the answer.
 
-Math task. The hard problems were changed from one-step to two-step
-algebra, such as 3x + 7 = 28 and (x ÷ 4) − 2 = 6, and every answer was a
-whole number. Division in the algebra problems was now written with the
-÷ symbol inside parentheses instead of a slash. This matched the
-notation already used in the arithmetic problems. The easy arithmetic
-problems were not changed. Each math block now had 20 problems instead
-of 14. Participants still worked through them in alphabetical order and
-said each answer out loud, stating the letter first and then the answer.
-
-Subjective load measure. After every block, participants completed the
+Subjective load measure: After every block, participants completed the
 Paas (1992) cognitive load scale. This is a 9-point Likert scale on
 which participants rated how much mental effort solving the math
 problems took, from 1 (very, very low mental effort) to 9 (very, very
