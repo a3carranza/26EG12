@@ -38,7 +38,7 @@ Exclude_math <- Math_Answers %>%
 
 Total_Exclude <- full_join(Exclude_math, Typing_Check, by = "ID") %>%
   distinct(ID)
-
+ count(Total_Exclude)
 
 # Math Data Graded --------------------------------------------------------
 
