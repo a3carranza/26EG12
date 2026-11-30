@@ -64,7 +64,7 @@ eta_squared(model_score, partial = TRUE)
 ```{r,Score_graph, echo=FALSE}
 score_graph
 ```
-*Note.* Error Bars denote SE. Score is out of 14.
+*Note.* Error Bars denote SE. Score is out of 20.
 
 
 ## Typing Task Data

@@ -88,7 +88,7 @@ Collected: 98
 
 ![](README_files/figure-commonmark/Score_graph-1.png)
 
-*Note.* Error Bars denote SE. Score is out of 14.
+*Note.* Error Bars denote SE. Score is out of 20.
 
 ## Typing Task Data
 
