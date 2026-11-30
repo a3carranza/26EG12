@@ -46,43 +46,18 @@ Collected: 98
 
 #### Block Score
 
+| Effect                            |  df | df (error) |      F |       p | Partial η² |
+|:----------------------------------|----:|-----------:|-------:|--------:|-----------:|
+| focus_direction                   |   1 |         56 |   1.50 |    .225 |       0.03 |
+| math_difficulty                   |   1 |         56 | 247.49 | \< .001 |       0.82 |
+| focus_direction × math_difficulty |   1 |         56 |   0.03 |    .867 |       0.00 |
 
-    Error: ID
-              Df Sum Sq Mean Sq F value Pr(>F)
-    Residuals 56  4.796 0.08565               
-
-    Error: ID:focus_direction
-                    Df Sum Sq Mean Sq F value Pr(>F)
-    focus_direction  1 0.0242 0.02422   1.505  0.225
-    Residuals       56 0.9014 0.01610               
-
-    Error: ID:math_difficulty
-                    Df Sum Sq Mean Sq F value Pr(>F)    
-    math_difficulty  1  7.391   7.391   247.5 <2e-16 ***
-    Residuals       56  1.672   0.030                   
-    ---
-    Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-    Error: ID:focus_direction:math_difficulty
-                                    Df Sum Sq  Mean Sq F value Pr(>F)
-    focus_direction:math_difficulty  1 0.0005 0.000537   0.028  0.867
-    Residuals                       56 1.0651 0.019019               
-
-    # Effect Size for ANOVA (Type I)
-
-    Group                              |                       Parameter
-    --------------------------------------------------------------------
-    ID:focus_direction                 |                 focus_direction
-    ID:math_difficulty                 |                 math_difficulty
-    ID:focus_direction:math_difficulty | focus_direction:math_difficulty
-
-    Group                              | Eta2 (partial) |       95% CI
-    ------------------------------------------------------------------
-    ID:focus_direction                 |           0.03 | [0.00, 1.00]
-    ID:math_difficulty                 |           0.82 | [0.74, 1.00]
-    ID:focus_direction:math_difficulty |       5.04e-04 | [0.00, 1.00]
-
-    - One-sided CIs: upper bound fixed at [1.00].
+- **focus_direction:** *F*(1, 56) = 1.50, *p* = .225, η²<sub>p</sub> =
+  .03
+- **math_difficulty:** *F*(1, 56) = 247.49, *p* \< .001, η²<sub>p</sub>
+  = .82
+- **focus_direction × math_difficulty:** *F*(1, 56) = 0.03, *p* = .867,
+  η²<sub>p</sub> = .00
 
 #### Block Score Graph
 
@@ -94,45 +69,19 @@ Collected: 98
 
 ### Anova for Typing Scores
 
+| Effect                            |  df | df (error) |    F |    p | Partial η² |
+|:----------------------------------|----:|-----------:|-----:|-----:|-----------:|
+| focus_direction                   |   1 |         56 | 4.46 | .039 |       0.07 |
+| math_difficulty                   |   1 |         56 | 0.39 | .536 |       0.01 |
+| focus_direction × math_difficulty |   1 |         56 | 0.42 | .520 |       0.01 |
 
-    Error: ID
-              Df Sum Sq Mean Sq F value Pr(>F)
-    Residuals 56  33865   604.7               
-
-    Error: ID:focus_direction
-                    Df Sum Sq Mean Sq F value Pr(>F)  
-    focus_direction  1  116.5  116.53   4.463 0.0391 *
-    Residuals       56 1462.2   26.11                 
-    ---
-    Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-    Error: ID:math_difficulty
-                    Df Sum Sq Mean Sq F value Pr(>F)
-    math_difficulty  1   13.3   13.27   0.388  0.536
-    Residuals       56 1916.5   34.22               
-
-    Error: ID:focus_direction:math_difficulty
-                                    Df Sum Sq Mean Sq F value Pr(>F)
-    focus_direction:math_difficulty  1   15.3   15.27    0.42   0.52
-    Residuals                       56 2037.5   36.38               
-
-    # Effect Size for ANOVA (Type I)
-
-    Group                              |                       Parameter
-    --------------------------------------------------------------------
-    ID:focus_direction                 |                 focus_direction
-    ID:math_difficulty                 |                 math_difficulty
-    ID:focus_direction:math_difficulty | focus_direction:math_difficulty
-
-    Group                              | Eta2 (partial) |       95% CI
-    ------------------------------------------------------------------
-    ID:focus_direction                 |           0.07 | [0.00, 1.00]
-    ID:math_difficulty                 |       6.88e-03 | [0.00, 1.00]
-    ID:focus_direction:math_difficulty |       7.44e-03 | [0.00, 1.00]
-
-    - One-sided CIs: upper bound fixed at [1.00].
-
-#### Average number of sequences typed across conditions.
+- **focus_direction:** *F*(1, 56) = 4.46, *p* = .039, η²<sub>p</sub> =
+  .07
+- **math_difficulty:** *F*(1, 56) = 0.39, *p* = .536, η²<sub>p</sub> =
+  .01
+- **focus_direction × math_difficulty:** *F*(1, 56) = 0.42, *p* = .520,
+  η²<sub>p</sub> = .01 \#### Average number of sequences typed across
+  conditions.
 
 ![](README_files/figure-commonmark/Sequences_graph-1.png)
 
@@ -140,27 +89,14 @@ Collected: 98
 
 ### Average number of sequences across time
 
+| Effect       |  df | df (error) |     F |       p | Partial η² |
+|:-------------|----:|-----------:|------:|--------:|-----------:|
+| block_number |   5 |        280 | 96.68 | \< .001 |       0.63 |
 
-    Error: ID
-              Df Sum Sq Mean Sq F value Pr(>F)
-    Residuals 56  42106   751.9               
-
-    Error: ID:block_number
-                  Df Sum Sq Mean Sq F value Pr(>F)    
-    block_number   5  22363    4473   96.68 <2e-16 ***
-    Residuals    280  12953      46                   
-    ---
-    Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+- **block_number:** *F*(5, 280) = 96.68, *p* \< .001, η²<sub>p</sub> =
+  .63
 
 ![](README_files/figure-commonmark/TimePoint_graph-1.png)
-
-    # Effect Size for ANOVA (Type I)
-
-    Group           |    Parameter | Eta2 (partial) |       95% CI
-    --------------------------------------------------------------
-    ID:block_number | block_number |           0.63 | [0.58, 1.00]
-
-    - One-sided CIs: upper bound fixed at [1.00].
 
 *Note.* Error Bars denote SE
 
@@ -191,43 +127,18 @@ print(TukeyTableTime)
 
 ## Cognitive Load
 
+| Effect                            |  df | df (error) |     F |       p | Partial η² |
+|:----------------------------------|----:|-----------:|------:|--------:|-----------:|
+| focus_direction                   |   1 |         56 |  0.02 |    .901 |       0.00 |
+| math_difficulty                   |   1 |         56 | 68.43 | \< .001 |       0.55 |
+| focus_direction × math_difficulty |   1 |         56 |  1.04 |    .311 |       0.02 |
 
-    Error: ID
-              Df Sum Sq Mean Sq F value Pr(>F)
-    Residuals 56    282   5.036               
-
-    Error: ID:focus_direction
-                    Df Sum Sq Mean Sq F value Pr(>F)
-    focus_direction  1   0.02  0.0175   0.015  0.901
-    Residuals       56  63.48  1.1336               
-
-    Error: ID:math_difficulty
-                    Df Sum Sq Mean Sq F value   Pr(>F)    
-    math_difficulty  1 117.96  117.96   68.43 2.76e-11 ***
-    Residuals       56  96.54    1.72                     
-    ---
-    Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
-
-    Error: ID:focus_direction:math_difficulty
-                                    Df Sum Sq Mean Sq F value Pr(>F)
-    focus_direction:math_difficulty  1   0.63  0.6316   1.044  0.311
-    Residuals                       56  33.87  0.6048               
-
-    # Effect Size for ANOVA (Type I)
-
-    Group                              |                       Parameter
-    --------------------------------------------------------------------
-    ID:focus_direction                 |                 focus_direction
-    ID:math_difficulty                 |                 math_difficulty
-    ID:focus_direction:math_difficulty | focus_direction:math_difficulty
-
-    Group                              | Eta2 (partial) |       95% CI
-    ------------------------------------------------------------------
-    ID:focus_direction                 |       2.76e-04 | [0.00, 1.00]
-    ID:math_difficulty                 |           0.55 | [0.40, 1.00]
-    ID:focus_direction:math_difficulty |           0.02 | [0.00, 1.00]
-
-    - One-sided CIs: upper bound fixed at [1.00].
+- **focus_direction:** *F*(1, 56) = 0.02, *p* = .901, η²<sub>p</sub> =
+  .00
+- **math_difficulty:** *F*(1, 56) = 68.43, *p* \< .001, η²<sub>p</sub> =
+  .55
+- **focus_direction × math_difficulty:** *F*(1, 56) = 1.04, *p* = .311,
+  η²<sub>p</sub> = .02
 
 ### Cognitive Load by Condition
 

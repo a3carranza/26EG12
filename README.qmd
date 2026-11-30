@@ -14,6 +14,76 @@ suppressWarnings(suppressMessages(
 ))
 ```
 
+```{r, setup-tables, echo=FALSE, message=FALSE, warning=FALSE}
+library(dplyr)
+library(broom)
+library(effectsize)
+library(knitr)
+
+options(scipen = 999)  # no scientific notation when printing numbers
+
+# APA-style p: no leading zero, "< .001" for tiny values
+fmt_p <- function(p) ifelse(p < .001, "< .001", sub("^0", "", sprintf("%.3f", p)))
+no_zero <- function(x, d = 2) sub("^(-?)0", "\\1", sprintf(paste0("%.", d, "f"), x))
+
+# effect, df, error df, F, p, partial eta squared
+aov_table <- function(fit) {
+  tab <- tidy(fit)
+  if (!"stratum" %in% names(tab)) tab$stratum <- "Within"
+
+  err <- tab %>%
+    filter(term == "Residuals") %>%
+    select(stratum, df_error = df)
+
+  es <- as.data.frame(eta_squared(fit, partial = TRUE, verbose = FALSE))
+  es <- tibble(stratum = if ("Group" %in% names(es)) es$Group else "Within",
+               term = es$Parameter,
+               eta2p = es[[grep("^Eta2", names(es))[1]]])
+
+  tab %>%
+    filter(term != "Residuals") %>%
+    left_join(err, by = "stratum") %>%
+    left_join(es, by = c("stratum", "term")) %>%
+    transmute(term,
+              Effect = gsub(":", " × ", term),
+              df, df_error,
+              F = statistic, p = p.value, eta2p)
+}
+
+# Print the table (drops the raw term column)
+print_aov <- function(tab) {
+  tab %>%
+    mutate(p = fmt_p(p)) %>%
+    select(-term) %>%
+    kable(digits = 2, align = "lrrrrr",
+          col.names = c("Effect", "df", "df (error)", "F", "p", "Partial η²"))
+}
+
+# APA string for one row: F(df, df_error) = x, p = .xxx, ηp² = .xx
+apa_row <- function(r) {
+  p <- if (r$p < .001) "*p* < .001" else paste0("*p* = ", fmt_p(r$p))
+  sprintf("*F*(%g, %g) = %.2f, %s, η²~p~ = %s",
+          r$df, r$df_error, r$F, p, no_zero(r$eta2p))
+}
+
+# Inline APA string for one effect, e.g. `r apa_f(typing_tab, "math_difficulty")`
+# effect = the term name as R names it (use "A:B" for interactions)
+apa_f <- function(tab, effect) apa_row(tab[tab$term == effect, ][1, ])
+
+# One APA line per effect, as a bulleted list (use in a results='asis' chunk)
+apa_lines <- function(tab) {
+  lines <- vapply(seq_len(nrow(tab)), function(i) {
+    paste0("- **", tab$Effect[i], ":** ", apa_row(tab[i, ]))
+  }, character(1))
+  cat("\n", lines, "", sep = "\n")
+}
+
+score_tab <- aov_table(model_score)
+typing_tab <- aov_table(model)
+time_tab <- aov_table(ModelTime)
+cog_tab<- aov_table(cog_model)
+```
+
 # Overview 
 Experiment 2 was the third version of the paradigm, after the pilot study and Experiment 1. It kept the same 2 × 2 within-subjects factorial design. The first independent variable was Task Instruction: participants were told to prioritize either the math task or the typing task. The second was Cognitive Load: the math problems were either easy or hard. In every condition, participants did both tasks at the same time, and the experiment was again run online. The changes from Experiment 1 are described below.
 
@@ -54,12 +124,13 @@ cat("Female:", Gender_demo$n[1], "\n")
 #### Block Score
 
 ```{r, echo=FALSE}
-print(summary(model_score))
+print_aov(score_tab)
 ```
 
-```{r, echo=FALSE}
-eta_squared(model_score, partial = TRUE)
+```{r, echo=FALSE, results='asis'}
+apa_lines(score_tab)
 ```
+
 #### Block Score Graph
 ```{r,Score_graph, echo=FALSE}
 score_graph
@@ -72,11 +143,11 @@ score_graph
 ### Anova for Typing Scores 
 
 ```{r,echo=FALSE}
-summary(model)
+print_aov(typing_tab)
 ```
 
-```{r,echo=FALSE}
-eta_squared(model, partial = TRUE)
+```{r, echo=FALSE, results='asis'}
+apa_lines(typing_tab)
 ```
 #### Average number of sequences typed across conditions.
 
@@ -94,16 +165,18 @@ Math_graph
 ### Average number of sequences across time
 
 ```{r, echo=FALSE}
-summary(ModelTime)
+print_aov(time_tab)
+```
+
+```{r, echo=FALSE, results='asis'}
+apa_lines(time_tab)
 ```
 
 ```{r,TimePoint_graph,echo=FALSE}
 time_point
 ```
 
-```{r,echo=FALSE}
-eta_squared(ModelTime, partial = TRUE)
-```
+
 *Note.* Error Bars denote SE
 
 #### Tukey-Adjusted Pairwise Comparisons of Sequence Counts Across Blocks
@@ -115,11 +188,11 @@ print(TukeyTableTime)
 ## Cognitive Load
 
 ```{r,echo=FALSE}
-summary(cog_model)
+print_aov(cog_tab)
 ```
 
-```{r,echo=FALSE}
-eta_squared(cog_model, partial = TRUE)
+```{r, echo=FALSE, results='asis'}
+apa_lines(cog_tab)
 ```
 
 ### Cognitive Load by Condition
