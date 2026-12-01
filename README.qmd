@@ -234,6 +234,7 @@ time_point
 
 *Note.* Error Bars denote SE
 
+**Pairwise t-tests were conducted across the 6 time-points, with p-values adjusted using the Holm–Bonferroni method to maintain a familywise error rate of .05**
 
 ```{r, echo=FALSE}
 time_pair %>%
