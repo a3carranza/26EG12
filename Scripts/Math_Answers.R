@@ -73,7 +73,7 @@ model_score <- aov(
   data = Number_completed
 )
 summary(model_score)
-eta_squared(model_score, partial = TRUE)
+effectsize::eta_squared(model_score, partial = TRUE)
 
 # Means
 mathdiff_means <- Number_completed %>%

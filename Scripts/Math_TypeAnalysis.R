@@ -1,6 +1,6 @@
 source("Library.R")
 
-
+library(rstatix)
 # Load data ---------------------------------------------------------------
 
 Math_Data <- read_csv("Data/Math_Typing_Data.csv") %>%
@@ -38,7 +38,7 @@ model <- aov(
   data = Math_Data
 )
 summary(model)
-eta_squared(model, partial = TRUE)
+effectsize::eta_squared(model, partial = TRUE)
 
 focus_avg <- Math_Data %>%
   group_by(focus_direction) %>%
@@ -176,29 +176,30 @@ combined_math <- bind_rows(Math_Data, Continous_Data) %>%
       condition == "Post"     ~ 5,
       TRUE                    ~ as.numeric(block_number)
     ),
-    block_number = factor(block_number)
-  )
+    block_number = factor(block_number),
+    ID = as.factor(ID)
+  )%>%mutate(block_number = fct_recode(block_number,
+                                       "Baseline"    = "0",
+                                       "Block 1" = "1",
+                                       "Block 2" = "2",
+                                       "Block 3" = "3",
+                                       "Block 4" = "4",
+                                       "Post"      = "5"),
+             block_number = fct_relevel(block_number,
+                                        "Baseline", "Block 1", "Block 2", "Block 3", 
+                                        "Block 4", "Post"))
 
-combined_math %>%
-  group_by(block_number) %>%
-  summarise(
-    n          = n(),
-    mean_count = mean(sequence_count, na.rm = TRUE),
-    sd_count   = sd(sequence_count, na.rm = TRUE)
-  )
 
-ModelTime <- aov(
-  sequence_count ~ block_number + Error(ID / block_number),
-  data = combined_math
-)
-summary(ModelTime)
 
-TukeyResults <- pairs(
-  emmeans(ModelTime, ~ block_number),
-  adjust = "tukey"
-)
 
-TukeyTableTime <- as.data.frame(summary(TukeyResults))
+time.aov <- anova_test(data = combined_math, dv = sequence_count, wid = ID,
+                       within = block_number)
+get_anova_table(time.aov)
+
+time_pair <- time_pair <- combined_math %>%
+  pairwise_t_test(sequence_count ~ block_number, paired = TRUE,
+                  p.adjust.method = "holm")
+time_pair
 
 time_point <- ggplot(combined_math, aes(x = block_number,
                                         y = sequence_count,
