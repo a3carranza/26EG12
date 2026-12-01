@@ -90,56 +90,52 @@ Collected: 98
 
 ### Average number of sequences across time
 
-| Effect       |  df | df (error) |     F |       p | Partial η² |
-|:-------------|----:|-----------:|------:|--------:|-----------:|
-| block_number |   5 |        280 | 96.68 | \< .001 |       0.63 |
+Mauchly’s test indicated a violation of sphericity, *W* = 0.10, *p* \<
+.001, so Greenhouse–Geisser corrected values are reported (ε = .47)
 
-- **block_number:** *F*(5, 280) = 96.68, *p* \< .001, η²<sub>p</sub> =
-  .63
+| Effect       |   df | df (error) |     F |       p | Generalized η² |
+|:-------------|-----:|-----------:|------:|--------:|---------------:|
+| block_number | 2.37 |     132.55 | 96.68 | \< .001 |           0.29 |
 
-![](README_files/figure-commonmark/TimePoint_graph-1.png)
+- **block_number:** *F*(2.37, 132.55) = 96.68, *p* \< .001,
+  η²<sub>G</sub> = .29
+
+![](README_files/figure-commonmark/Time_point_graph-1.png)
 
 *Note.* Error Bars denote SE
 
-#### Tukey-Adjusted Pairwise Comparisons of Sequence Counts Across Blocks
-
-``` r
-print(TukeyTableTime)
-```
-
-     contrast                        estimate       SE  df t.ratio p.value
-     block_number0 - block_number1  14.350877 1.274056 280  11.264  <.0001
-     block_number0 - block_number2  10.754386 1.274056 280   8.441  <.0001
-     block_number0 - block_number3   7.859649 1.274056 280   6.169  <.0001
-     block_number0 - block_number4   6.736842 1.274056 280   5.288  <.0001
-     block_number0 - block_number5 -10.350877 1.274056 280  -8.124  <.0001
-     block_number1 - block_number2  -3.596491 1.274056 280  -2.823  0.0568
-     block_number1 - block_number3  -6.491228 1.274056 280  -5.095  <.0001
-     block_number1 - block_number4  -7.614035 1.274056 280  -5.976  <.0001
-     block_number1 - block_number5 -24.701754 1.274056 280 -19.388  <.0001
-     block_number2 - block_number3  -2.894737 1.274056 280  -2.272  0.2091
-     block_number2 - block_number4  -4.017544 1.274056 280  -3.153  0.0219
-     block_number2 - block_number5 -21.105263 1.274056 280 -16.565  <.0001
-     block_number3 - block_number4  -1.122807 1.274056 280  -0.881  0.9508
-     block_number3 - block_number5 -18.210526 1.274056 280 -14.293  <.0001
-     block_number4 - block_number5 -17.087719 1.274056 280 -13.412  <.0001
-
-    P value adjustment: tukey method for comparing a family of 6 estimates 
+| group1   | group2  | statistic |  df | p.adj | p.adj.signif |
+|:---------|:--------|----------:|----:|------:|:-------------|
+| Baseline | Block 1 |     9.380 |  56 | 0.000 | \*\*\*\*     |
+| Baseline | Block 2 |     6.886 |  56 | 0.000 | \*\*\*\*     |
+| Baseline | Block 3 |     4.956 |  56 | 0.000 | \*\*\*\*     |
+| Baseline | Block 4 |     3.980 |  56 | 0.000 | \*\*\*       |
+| Baseline | Post    |   -10.626 |  56 | 0.000 | \*\*\*\*     |
+| Block 1  | Block 2 |    -4.389 |  56 | 0.000 | \*\*\*       |
+| Block 1  | Block 3 |    -6.963 |  56 | 0.000 | \*\*\*\*     |
+| Block 1  | Block 4 |    -6.753 |  56 | 0.000 | \*\*\*\*     |
+| Block 1  | Post    |   -16.535 |  56 | 0.000 | \*\*\*\*     |
+| Block 2  | Block 3 |    -4.258 |  56 | 0.000 | \*\*\*       |
+| Block 2  | Block 4 |    -4.797 |  56 | 0.000 | \*\*\*\*     |
+| Block 2  | Post    |   -14.444 |  56 | 0.000 | \*\*\*\*     |
+| Block 3  | Block 4 |    -1.565 |  56 | 0.123 | ns           |
+| Block 3  | Post    |   -12.891 |  56 | 0.000 | \*\*\*\*     |
+| Block 4  | Post    |   -11.059 |  56 | 0.000 | \*\*\*\*     |
 
 ## Cognitive Load
 
 | Effect                            |  df | df (error) |     F |       p | Partial η² |
 |:----------------------------------|----:|-----------:|------:|--------:|-----------:|
-| focus_direction                   |   1 |         56 |  0.02 |    .901 |       0.00 |
+| focus_direction                   |   1 |         56 |  0.02 |  = .901 |       0.00 |
 | math_difficulty                   |   1 |         56 | 68.43 | \< .001 |       0.55 |
-| focus_direction × math_difficulty |   1 |         56 |  1.04 |    .311 |       0.02 |
+| focus_direction × math_difficulty |   1 |         56 |  1.04 |  = .311 |       0.02 |
 
-- **focus_direction:** *F*(1, 56) = 0.02, *p* = .901, η²<sub>p</sub> =
+- **focus_direction:** *F*(1, 56) = 0.02, *p* = = .901, η²<sub>p</sub> =
   .00
 - **math_difficulty:** *F*(1, 56) = 68.43, *p* \< .001, η²<sub>p</sub> =
   .55
-- **focus_direction × math_difficulty:** *F*(1, 56) = 1.04, *p* = .311,
-  η²<sub>p</sub> = .02
+- **focus_direction × math_difficulty:** *F*(1, 56) = 1.04, *p* = =
+  .311, η²<sub>p</sub> = .02
 
 ### Cognitive Load by Condition
 

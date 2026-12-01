@@ -35,7 +35,7 @@ aov_table <- function(fit) {
     filter(term == "Residuals") %>%
     select(stratum, df_error = df)
 
-  es <- as.data.frame(eta_squared(fit, partial = TRUE, verbose = FALSE))
+  es <- as.data.frame(effectsize::eta_squared(fit, partial = TRUE, verbose = FALSE))
   es <- tibble(stratum = if ("Group" %in% names(es)) es$Group else "Within",
                term = es$Parameter,
                eta2p = es[[grep("^Eta2", names(es))[1]]])
@@ -80,8 +80,50 @@ apa_lines <- function(tab) {
 
 score_tab <- aov_table(model_score)
 typing_tab <- aov_table(model)
-time_tab <- aov_table(ModelTime)
 cog_tab<- aov_table(cog_model)
+
+
+# ---- Error data: across sections (rstatix::anova_test models) ----
+# get_anova_table() applies the sphericity correction automatically
+# (Greenhouse-Geisser when Mauchly's test is significant), so df can be decimals.
+# Effect size from anova_test is generalized eta squared (ges).
+section_labels <- c("Continuous_Typing_base" = "Baseline",
+                    "Math_DualTask"          = "Math Blocks",
+                    "Continuous_Typing_post" = "Post")
+
+rstatix_table <- function(fit) {
+  tab <- get_anova_table(fit)
+  data.frame(Effect   = gsub("Experiment_Section", "Experiment Section", tab$Effect),
+             df       = as.numeric(tab$DFn),
+             df_error = as.numeric(tab$DFd),
+             F        = as.numeric(tab$F),
+             p        = as.numeric(tab$p),
+             ges      = as.numeric(tab$ges))
+}
+
+print_rstatix <- function(tab) {
+  tab %>%
+    mutate(p = fmt_p(p)) %>%
+    kable(digits = 2, align = "lrrrrr",
+          col.names = c("Effect", "df", "df (error)", "F", "p", "Generalized η²"))
+}
+
+apa_rstatix <- function(tab) {
+  lines <- vapply(seq_len(nrow(tab)), function(i) {
+    r <- tab[i, ]
+    p <- if (r$p < .001) "*p* < .001" else paste0("*p* = ", fmt_p(r$p))
+    paste0("- **", r$Effect, ":** ",
+           sprintf("*F*(%s, %s) = %.2f, %s, η²~G~ = %s",
+                   format(round(r$df, 2)), format(round(r$df_error, 2)),
+                   r$F, p, no_zero(r$ges)))
+  }, character(1))
+  cat("\n", lines, "", sep = "\n")
+}
+
+
+
+
+time_tab <- rstatix_table(time.aov)
 ```
 
 # Overview 
@@ -160,31 +202,43 @@ Math_graph
 
 
 
-
-
-
 ### Average number of sequences across time
 
 ```{r, echo=FALSE}
-print_aov(time_tab)
+#| include: false
+aov_tab <- get_anova_table(time.aov)   # GG applied automatically
+sph     <- time.aov$`Mauchly's Test for Sphericity`
+gg      <- time.aov$`Sphericity Corrections`
+
+fmt_p <- function(p) ifelse(p < .001, "< .001", paste("=", sub("^0", "", sprintf("%.3f", p))))
+```
+
+Mauchly's test indicated a violation of sphericity, *W* = `r sprintf("%.2f", sph$W)`,
+*p* `r fmt_p(sph$p)`, so Greenhouse–Geisser corrected values are reported
+(ε = `r sub("^0", "", sprintf("%.2f", gg$GGe))`)
+
+```{r, echo=FALSE}
+print_rstatix(time_tab)
 ```
 
 ```{r, echo=FALSE, results='asis'}
-apa_lines(time_tab)
+apa_rstatix(time_tab)
 ```
 
-```{r,TimePoint_graph,echo=FALSE}
+
+```{r,Time_point_graph,echo=FALSE}
 time_point
 ```
 
-
 *Note.* Error Bars denote SE
 
-#### Tukey-Adjusted Pairwise Comparisons of Sequence Counts Across Blocks
 
-```{r}
-print(TukeyTableTime)
+```{r, echo=FALSE}
+time_pair %>%
+  select(group1, group2, statistic, df, p.adj, p.adj.signif) %>%
+  knitr::kable(digits = 3)
 ```
+
 
 ## Cognitive Load
 
