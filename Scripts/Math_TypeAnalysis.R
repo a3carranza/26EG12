@@ -187,7 +187,8 @@ combined_math <- bind_rows(Math_Data, Continous_Data) %>%
                                        "Post"      = "5"),
              block_number = fct_relevel(block_number,
                                         "Baseline", "Block 1", "Block 2", "Block 3", 
-                                        "Block 4", "Post"))
+                                        "Block 4", "Post"))%>%
+  filter(!sequence_count%in%NA)
 
 
 

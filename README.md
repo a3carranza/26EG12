@@ -97,7 +97,8 @@ Mauchly’s test indicated a violation of sphericity, *W* = 0.10, *p* \<
 |:-------------|-----:|-----------:|------:|--------:|-----------:|
 | block_number | 2.37 |     132.55 | 96.68 | \< .001 |       0.63 |
 
-- **block_number:**
+- **block_number:** *F*(2.37, 132.55) = 96.68, *p* \< .001,
+  η²<sub>p</sub> = .63
 
 ![](README_files/figure-commonmark/Time_point_graph-1.png)
 
@@ -125,16 +126,16 @@ Mauchly’s test indicated a violation of sphericity, *W* = 0.10, *p* \<
 
 | Effect                            |  df | df (error) |     F |       p | Partial η² |
 |:----------------------------------|----:|-----------:|------:|--------:|-----------:|
-| focus_direction                   |   1 |         56 |  0.02 |  = .901 |       0.00 |
+| focus_direction                   |   1 |         56 |  0.02 |    .901 |       0.00 |
 | math_difficulty                   |   1 |         56 | 68.43 | \< .001 |       0.55 |
-| focus_direction × math_difficulty |   1 |         56 |  1.04 |  = .311 |       0.02 |
+| focus_direction × math_difficulty |   1 |         56 |  1.04 |    .311 |       0.02 |
 
-- **focus_direction:** *F*(1, 56) = 0.02, *p* = = .901, η²<sub>p</sub> =
+- **focus_direction:** *F*(1, 56) = 0.02, *p* = .901, η²<sub>p</sub> =
   .00
 - **math_difficulty:** *F*(1, 56) = 68.43, *p* \< .001, η²<sub>p</sub> =
   .55
-- **focus_direction × math_difficulty:** *F*(1, 56) = 1.04, *p* = =
-  .311, η²<sub>p</sub> = .02
+- **focus_direction × math_difficulty:** *F*(1, 56) = 1.04, *p* = .311,
+  η²<sub>p</sub> = .02
 
 ### Cognitive Load by Condition
 

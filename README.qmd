@@ -86,7 +86,7 @@ cog_tab<- aov_table(cog_model)
 # ---- Error data: across sections (rstatix::anova_test models) ----
 # get_anova_table() applies the sphericity correction automatically
 # (Greenhouse-Geisser when Mauchly's test is significant), so df can be decimals.
-# Effect size from anova_test is generalized eta squared (ges).
+# Effect size from anova_test is partial eta squared (pes).
 section_labels <- c("Continuous_Typing_base" = "Baseline",
                     "Math_DualTask"          = "Math Blocks",
                     "Continuous_Typing_post" = "Post")
@@ -115,7 +115,7 @@ apa_rstatix <- function(tab) {
     paste0("- **", r$Effect, ":** ",
            sprintf("*F*(%s, %s) = %.2f, %s, η²~p~ = %s",
                    format(round(r$df, 2)), format(round(r$df_error, 2)),
-                   r$F, p, no_zero(r$ges)))
+                   r$F, p, no_zero(r$pes)))
   }, character(1))
   cat("\n", lines, "", sep = "\n")
 }
@@ -210,11 +210,11 @@ aov_tab <- get_anova_table(time.aov)   # GG applied automatically
 sph     <- time.aov$`Mauchly's Test for Sphericity`
 gg      <- time.aov$`Sphericity Corrections`
 
-fmt_p <- function(p) ifelse(p < .001, "< .001", paste("=", sub("^0", "", sprintf("%.3f", p))))
+fmt_p2 <- function(p) ifelse(p < .001, "< .001", paste("=", sub("^0", "", sprintf("%.3f", p))))
 ```
 
 Mauchly's test indicated a violation of sphericity, *W* = `r sprintf("%.2f", sph$W)`,
-*p* `r fmt_p(sph$p)`, so Greenhouse–Geisser corrected values are reported
+*p* `r fmt_p2(sph$p)`, so Greenhouse–Geisser corrected values are reported
 (ε = `r sub("^0", "", sprintf("%.2f", gg$GGe))`)
 
 ```{r, echo=FALSE}
