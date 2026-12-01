@@ -98,14 +98,14 @@ rstatix_table <- function(fit) {
              df_error = as.numeric(tab$DFd),
              F        = as.numeric(tab$F),
              p        = as.numeric(tab$p),
-             ges      = as.numeric(tab$ges))
+             pes      = as.numeric(tab$pes))
 }
 
 print_rstatix <- function(tab) {
   tab %>%
     mutate(p = fmt_p(p)) %>%
     kable(digits = 2, align = "lrrrrr",
-          col.names = c("Effect", "df", "df (error)", "F", "p", "Generalized η²"))
+          col.names = c("Effect", "df", "df (error)", "F", "p", "Partial η²"))
 }
 
 apa_rstatix <- function(tab) {
@@ -113,7 +113,7 @@ apa_rstatix <- function(tab) {
     r <- tab[i, ]
     p <- if (r$p < .001) "*p* < .001" else paste0("*p* = ", fmt_p(r$p))
     paste0("- **", r$Effect, ":** ",
-           sprintf("*F*(%s, %s) = %.2f, %s, η²~G~ = %s",
+           sprintf("*F*(%s, %s) = %.2f, %s, η²~p~ = %s",
                    format(round(r$df, 2)), format(round(r$df_error, 2)),
                    r$F, p, no_zero(r$ges)))
   }, character(1))

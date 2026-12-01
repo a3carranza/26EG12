@@ -93,12 +93,11 @@ Collected: 98
 Mauchly’s test indicated a violation of sphericity, *W* = 0.10, *p* \<
 .001, so Greenhouse–Geisser corrected values are reported (ε = .47)
 
-| Effect       |   df | df (error) |     F |       p | Generalized η² |
-|:-------------|-----:|-----------:|------:|--------:|---------------:|
-| block_number | 2.37 |     132.55 | 96.68 | \< .001 |           0.29 |
+| Effect       |   df | df (error) |     F |       p | Partial η² |
+|:-------------|-----:|-----------:|------:|--------:|-----------:|
+| block_number | 2.37 |     132.55 | 96.68 | \< .001 |       0.63 |
 
-- **block_number:** *F*(2.37, 132.55) = 96.68, *p* \< .001,
-  η²<sub>G</sub> = .29
+- **block_number:**
 
 ![](README_files/figure-commonmark/Time_point_graph-1.png)
 

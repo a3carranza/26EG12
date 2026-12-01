@@ -193,10 +193,11 @@ combined_math <- bind_rows(Math_Data, Continous_Data) %>%
 
 
 time.aov <- anova_test(data = combined_math, dv = sequence_count, wid = ID,
-                       within = block_number)
+                       within = block_number, effect.size = "pes")
+time.aov$`Mauchly's Test for Sphericity`
 get_anova_table(time.aov)
 
-time_pair <- time_pair <- combined_math %>%
+time_pair <-  combined_math %>%
   pairwise_t_test(sequence_count ~ block_number, paired = TRUE,
                   p.adjust.method = "holm")
 time_pair
@@ -229,11 +230,6 @@ time_point <- ggplot(combined_math, aes(x = block_number,
 
 time_point
 
-# Check: participants missing from either data set
-# (needs Number_completed, which is created in Math_Answers.R -- run that first)
-all_data <- merge(Number_completed, Math_Data, by = "ID") %>%
-  count(ID) %>%
-  filter(n != 16)
 
 
 # Power simulation (not run) ----------------------------------------------
